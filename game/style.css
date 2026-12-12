@@ -1,0 +1,27 @@
+/* TIDEBOUND — style.css: satu pekerjaan, tampilan halaman di sekitar canvas. */
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #04141f;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+#wrap {
+  width: 1280px;
+  margin: 0 auto;
+  padding-top: 8px;
+}
+#game {
+  display: block;
+  width: 1280px;
+  height: 800px;
+  background: #06263e;
+  border: 2px solid #a8823a;
+  border-radius: 6px;
+  cursor: pointer;
+}
+#hint {
+  color: #9fc3d8;
+  font-size: 14px;
+  text-align: center;
+  margin: 8px 0 0 0;
+}
