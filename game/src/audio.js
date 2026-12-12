@@ -5,6 +5,12 @@ var TB = TB || {};
 
 TB._audioCtx = null;
 
+// Saklar suara (tombol M): satu tempat, dipakai input.js + self-test.
+TB.toggleMute = function () {
+  TB.muted = !TB.muted;
+  return TB.muted;
+};
+
 TB.audioCtx = function () {
   if (!TB._audioCtx) {
     try {
@@ -53,6 +59,8 @@ TB.audio = function (name, vol) {
   else if (name === 'block') { tone(300, 0.1, 'square', 0.12); }
   else if (name === 'endturn') { tone(440, 0.09, 'triangle', 0.2); tone(330, 0.12, 'triangle', 0.2); }
   else if (name === 'heal') { tone(520, 0.12, 'sine', 0.2); tone(780, 0.16, 'sine', 0.2); }
+  else if (name === 'coin') { tone(988, 0.07, 'triangle', 0.2); tone(1319, 0.12, 'triangle', 0.2); }
+  else if (name === 'draw') { tone(740, 0.05, 'triangle', 0.15); }
   else if (name === 'start') { tone(392, 0.12, 'triangle', 0.25); tone(523, 0.12, 'triangle', 0.25); tone(659, 0.2, 'triangle', 0.25); }
   else if (name === 'win') { tone(523, 0.14, 'triangle', 0.25); tone(659, 0.14, 'triangle', 0.25); }
   else if (name === 'fanfare') {

@@ -19,9 +19,17 @@ html, body {
   border-radius: 6px;
   cursor: pointer;
 }
+#game:focus {
+  outline: 2px solid #e8b64c;
+  outline-offset: 2px;
+}
 #hint {
   color: #9fc3d8;
   font-size: 14px;
   text-align: center;
   margin: 8px 0 0 0;
+}
+::selection {
+  background: #e8b64c;
+  color: #1d2b36;
 }

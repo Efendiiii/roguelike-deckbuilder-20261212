@@ -3,6 +3,8 @@
 // File lain membaca TB.* dari sini; tidak ada logika giliran di sini.
 var TB = TB || {};
 
+TB.VERSION = '1.0.0';
+TB.SCREENS = ['menu', 'map', 'combat', 'reward', 'rest', 'treasure', 'win', 'lose'];
 TB.W = 1280;
 TB.H = 800;
 

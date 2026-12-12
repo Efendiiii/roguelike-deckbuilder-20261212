@@ -18,6 +18,8 @@ TB.boot = function () {
   var seed = parseInt(params.get('seed') || '7', 10);
   TB.fast = params.has('selftest') || params.has('scene');
   TB.muted = params.has('selftest') || params.has('scene');
+  TB.selftestMode = params.has('selftest');
+  TB.freezeFloaters = false; // hanya adegan cardplay yang membekukannya
   TB.state = { screen: 'menu', run: null, combat: null, reward: null, rest: null, treasure: null };
 
   canvas.addEventListener('click', function (ev) {
@@ -42,6 +44,12 @@ TB.boot = function () {
   function frame(now) {
     var dt = Math.min(0.05, (now - last) / 1000);
     last = now;
+    // Judul tab mengikuti akhir run (bukan saat self-test: judul di sana
+    // adalah laporan PASS/FAIL yang dibaca driver).
+    if (!TB.selftestMode && TB.state) {
+      if (TB.state.screen === 'win') document.title = 'TIDEBOUND — Run Complete!';
+      else if (TB.state.screen === 'lose') document.title = 'TIDEBOUND — The Ship Is Lost';
+    }
     // Animasi: floater naik (dibekukan di adegan screenshot supaya
     // angka damage tetap terlihat), flash musuh memudar, getar meluruh.
     if (!TB.freezeFloaters) TB.floaters.forEach(function (f) { f.t += dt / 0.9; });

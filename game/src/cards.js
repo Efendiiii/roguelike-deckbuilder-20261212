@@ -148,6 +148,32 @@ TB.CARDS = {
 
 TB.CARD_IDS = Object.keys(TB.CARDS);
 
+// Cari kartu dari namanya (dipakai log + adegan screenshot).
+TB.cardByName = function (name) {
+  for (var i = 0; i < TB.CARD_IDS.length; i++) {
+    if (TB.CARDS[TB.CARD_IDS[i]].name === name) return TB.CARD_IDS[i];
+  }
+  return null;
+};
+
+// Semua kartu bertipe tertentu — kombo Harpoon/Hooked hidup dari sini:
+// Harpoon + Keelhaul + Figurehead's Gaze memberi Hooked, lalu
+// Cannon Shot + Powder Keg memakannya untuk damage bonus.
+TB.cardsOfType = function (type) {
+  return TB.CARD_IDS.filter(function (id) { return TB.CARDS[id].type === type; });
+};
+
+// Hitung komposisi deck per tipe — dipakai layar statistik (mendatang)
+// dan untuk memastikan starter deck punya Attack + Skill yang seimbang.
+TB.countCardsByType = function (deck) {
+  var out = { Attack: 0, Skill: 0, Power: 0 };
+  deck.forEach(function (id) {
+    var t = TB.CARDS[id] ? TB.CARDS[id].type : null;
+    if (t && out[t] !== undefined) out[t]++;
+  });
+  return out;
+};
+
 // Tiga kartu hadiah acak (tidak mengulang kartu yang sama dalam satu tawaran).
 TB.rewardChoices = function () {
   var pool = TB.rng.shuffle(TB.CARD_IDS);

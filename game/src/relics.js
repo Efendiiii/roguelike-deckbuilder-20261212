@@ -36,6 +36,19 @@ TB.RELICS = {
 
 TB.RELIC_IDS = Object.keys(TB.RELICS);
 
+// Nama relic yang dimiliki run, untuk HUD / layar menang.
+TB.relicNames = function (run) {
+  return (run ? run.relics : []).map(function (id) { return TB.RELICS[id].name; });
+};
+
+TB.relicById = function (id) { return TB.RELICS[id] || null; };
+
+// Satu baris "Nama — efek" untuk log hadiah treasure.
+TB.describeRelic = function (id) {
+  var r = TB.RELICS[id];
+  return r ? r.name + ' — ' + r.text : 'Unknown relic';
+};
+
 // Relic acak yang belum dimiliki run ini.
 TB.randomRelic = function (owned) {
   var pool = TB.RELIC_IDS.filter(function (id) { return owned.indexOf(id) < 0; });

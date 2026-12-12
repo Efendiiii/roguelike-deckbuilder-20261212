@@ -18,6 +18,11 @@ TB.NODE_LABEL = {
   treasure: 'Treasure', boss: 'BOSS',
 };
 
+// Kemajuan run di peta: lantai yang sudah dilewati dari total lantai.
+TB.mapProgress = function (map) {
+  return { cleared: Math.max(0, map.floor + 1), total: TB.MAP_FLOORS.length };
+};
+
 TB.buildMap = function () {
   var M = TB.MAP;
   var floors = [];
@@ -61,6 +66,7 @@ TB.availableNodes = function (map) {
 
 TB.nodeAt = function (map, mx, my) {
   var list = TB.availableNodes(map);
+  if (!list.length) return null;
   for (var i = 0; i < list.length; i++) {
     var n = list[i];
     var dx = mx - n.x, dy = my - n.y;

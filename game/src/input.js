@@ -114,7 +114,7 @@ TB.handleKey = function (key) {
   var k = String(key).toLowerCase();
   var st = TB.state;
   if (!st) return;
-  if (k === 'm') { TB.muted = !TB.muted; return; }
+  if (k === 'm') { TB.toggleMute(); return; }
   if (k === 'r') {
     if (st.screen !== 'menu') TB.newRun((Date.now() % 100000) + 1);
     return;
